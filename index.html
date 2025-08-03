@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FB-Boost - Login</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card .card-header {
+            padding: 20px;
+            background-color: var(--primary-light);
+            color: white;
+            text-align: center;
+        }
+
+        .service-card .card-body {
+            padding: 20px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #4f46e5;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+        }
+
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+        }
+
+        .testimonials {
+            margin: 50px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            margin: 20px 0;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="login-container" style="max-width:400px;margin:100px auto;padding:20px;background:white;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);text-align:center;">
+        <h2>Login FB-Boost</h2>
+        <form id="login-form">
+            <input type="text" placeholder="Username" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:5px;">
+            <input type="password" placeholder="Password" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:5px;">
+            <button type="submit" style="width:100%;padding:10px;background:#6366f1;color:white;border:none;border-radius:5px;cursor:pointer;">Login</button>
+        </form>
+    </div>
+
+    <div id="main-content" style="display:none;">
+    <header>
+        <div class="container">
+            <h1>FB-Boost</h1>
+            <p>Jasa Tambah Followers, Likes & Comments Facebook Profesional</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="services">
+            <!-- Paket Follower Facebook -->
+            <div class="service-card">
+                <div class="card-header">
+                    <h2>Followers Facebook</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="service-features">
+                        <li><span>Follower Profil</span> <span>1000-50k</span></li>
+                        <li><span>Follower Halaman</span> <span>1000-100k</span></li>
+                        <li><span>Follower Group</span> <span>1000-50k</span></li>
+                        <li><span>Real Accounts</span> <span>✓</span></li>
+                    </ul>
+                    <div class="price">Rp FREE</div>
+                    <a href="mailto:aeluk69@gmail.com?subject=Pemesanan%20Followers%20Facebook&body=Silahkan%20isi%20data%20berikut%3A%0A%0A1.%20Email/Nomor%20Facebook%3A%0A2.%20Password%20Akun%20Facebook%3A%0A3.%20Link%20Profil/Halaman%20Facebook%3A%0A4.%20Jumlah%20Follower%20yang%20dipesan%3A" class="btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Paket Like Facebook -->
+            <div class="service-card">
+                <div class="card-header">
+                    <h2>Likes Facebook</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="service-features">
+                        <li><span>Like Postingan</span> <span>500-50k</span></li>
+                        <li><span>Like Halaman</span> <span>1000-100k</span></li>
+                        <li><span>Like Komentar</span> <span>500-10k</span></li>
+                        <li><span>Like Reels</span> <span>1000-50k</span></li>
+                    </ul>
+                    <div class="price">Rp FREE</div>
+                    <a href="mailto:aeluk69@gmail.com?subject=Pemesanan%20Likes%20Facebook&body=Silahkan%20isi%20data%20berikut%3A%0A%0A1.%20Email/Nomor%20Facebook%3A%0A2.%20Password%20Akun%20Facebook%3A%0A3.%20Link%20Postingan/Reels%3A%0A4.%20Jumlah%20Like%20yang%20dipesan%3A" class="btn btn-warning">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Paket Comment Facebook -->
+            <div class="service-card">
+                <div class="card-header">
+                    <h2>Comments Facebook</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="service-features">
+                        <li><span>Komentar Postingan</span> <span>100-1k</span></li>
+                        <li><span>Komentar Reels</span> <span>100-500</span></li>
+                        <li><span>Komentar dengan Gambar</span> <span>Tersedia</span></li>
+                        <li><span>Custom Comments</span> <span>Tersedia</span></li>
+                    </ul>
+                    <div class="price">Rp FREE</div>
+                    <a href="mailto:aeluk69@gmail.com?subject=Pemesanan%20Comments%20Facebook&body=Silahkan%20isi%20data%20berikut%3A%0A%0A1.%20Email/Nomor%20Facebook%3A%0A2.%20Password%20Akun%20Facebook%3A%0A3.%20Link%20Postingan/Reels%3A%0A4.%20Jumlah%20Comment%20yang%20dipesan%3A%0A5.%20Komentar%20Custom%20(jika%20ada)%3A" class="btn btn-success">Pesan Sekarang</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonials">
+            <h2 style="text-align: center; margin-bottom: 30px;">Testimoni Pelanggan</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Halaman Facebook bisnis saya dapat 10k likes dalam seminggu! Pelanggan baru bertambah signifikan."</p>
+                    <div class="testimonial-author">- Ahmad, Pemilik Bisnis</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Video viral saya di Facebook dapat 50k likes dan ribuan share berkat jasa FB-Boost."</p>
+                    <div class="testimonial-author">- Rina, Konten Kreator</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Komunitas Facebook group saya tumbuh dari 1k ke 50k member dalam 2 bulan. Sangat membantu!"</p>
+                    <div class="testimonial-author">- Budi, Admin Group</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <h2 style="margin-bottom: 20px;">Proses Mudah & Cepat</h2>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 150px; margin: 10px; padding: 15px;">
+                    <h3>1. Pilih Paket</h3>
+                    <p>Tentukan jenis layanan dan jumlah yang dibutuhkan</p>
+                </div>
+                <div style="flex: 1; min-width: 150px; margin: 10px; padding: 15px;">
+                    <h3>2. Pembayaran</h3>
+                    <p>Transfer via Bank/Digital Wallet</p>
+                </div>
+                <div style="flex: 1; min-width: 150px; margin: 10px; padding: 15px;">
+                    <h3>3. Kirim Detail</h3>
+                    <p>Link akun/media sosial Anda</p>
+                </div>
+                <div style="flex: 1; min-width: 150px; margin: 10px; padding: 15px;">
+                    <h3>4. Proses</h3>
+                    <p>Kami akan memproses dalam 1-24 jam</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h2>FB-Boost</h2>
+            <div class="contact-info">
+                <p>Email: aeluk69@gmail.com</p>
+                <p>WhatsApp: 0812-3456-7890</p>
+            </div>
+            <div class="social-links">
+                <a href="#">Facebook Page</a>
+                <a href="#">Facebook Group</a>
+            </div>
+            <p>&copy; 2023 FB-Boost. All rights reserved.</p>
+        </div>
+    </footer>
+    </div> <!-- Close main-content div -->
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simple validation - in real app you would verify with server
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
